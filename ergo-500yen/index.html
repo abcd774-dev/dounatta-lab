@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ergo に500円でゲームを作らせた</title>
+<meta name="description" content="AmazonのAI「Ergo」に予算500円でゲームを作らせた記録。作ったゲームをそのまま遊べます。">
+<style>
+:root{--bg:#fbfaf6;--fg:#1f2a24;--sub:#5d6b62;--line:#d9dccf;--card:#fff;--accent:#2f7a4a;--warn:#a4452c;--warnbg:#fbeee9}
+@media (prefers-color-scheme:dark){:root{--bg:#161a17;--fg:#e8ece6;--sub:#9aa89f;--line:#2f3a33;--card:#1e2420;--accent:#7cc795;--warn:#f0a58f;--warnbg:#2f1f1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+main{max-width:820px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.6rem;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:0 0 .2em}
+h3{font-size:1rem;margin:1.1em 0 .3em}
+p{margin:.5em 0}
+a{color:var(--accent)}
+.sub{color:var(--sub)}
+.crumb{font-size:.9rem}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+section.game{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;margin:28px 0}
+.tag{display:inline-block;font-size:.8rem;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 10px;margin-bottom:.4em}
+img.shot{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin:.8em 0 .2em}
+.cap{font-size:.85rem;color:var(--sub);margin:0 0 .8em}
+.prompt{border-left:4px solid var(--accent);padding:.2em 0 .2em 12px;margin:.5em 0;white-space:pre-line}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:.2em 14px;margin:.6em 0}
+dl.facts dt{color:var(--sub)}
+dl.facts dd{margin:0}
+.play{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:bold;border-radius:8px;padding:.5em 1.4em;margin:.6em 0}
+@media (prefers-color-scheme:dark){.play{color:#0d1a11}}
+.bug{background:var(--warnbg);border:1px solid var(--warn);border-radius:10px;padding:10px 16px;margin:.9em 0}
+.bug b{color:var(--warn)}
+.bug ul,.fixbox ul{margin:.3em 0;padding-left:1.3em}
+.fixbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:.9em 0}
+code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px;word-break:break-all}
+details{margin:.5em 0}
+summary{cursor:pointer;color:var(--accent)}
+.en{font-size:.9rem;color:var(--sub)}
+@media (max-width:520px){dl.facts{grid-template-columns:1fr}dl.facts dt{margin-top:.4em}}
+</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../">&larr; 番組の実験の一覧</a></p>
+<h1>Ergo に500円でゲームを作らせた</h1>
+<p>Amazon の AI「Ergo」に、予算500円(OpenRouter の利用料金・1ドル=160.82円で換算)でブラウザゲームを作らせた記録です。1回戦から4回戦まで、Ergo が作ったゲームをこのページからそのまま遊べます。</p>
+<p class="en" lang="en">We gave Amazon's AI "Ergo" a 500 yen (about $3) budget to build browser games. You can play every game it made, right here.</p>
+
+<div class="note">
+<p><b>人はコードに手を入れていません。</b>Ergo に渡したのは、お題の文と、道具の実行結果(エラーや画面の様子)だけです。ただし、いちばん最後の「直した版」だけは、最後まで残ったバグを番組の側で直したものです。直した所は下の「直した版」の欄に書いてあります。</p>
+<p class="en" lang="en">No human edited the code. Only the last entry, the "fixed version", had its remaining bugs fixed on our side; the exact changes are listed below.</p>
+</div>
+
+<p class="sub">金額は OpenRouter 上の利用料金です。ドルから円へは 1ドル=160.82円(三菱UFJ銀行 2026年12月2日の公示 TTM)で換算しています。1回戦から仕上げまでの合計は約467円でした(500円の予算に収まりました)。ゲームはすべて、外部のファイルやネットを使わず、ブラウザの中だけで動きます。</p>
+<p class="sub">動画: <span>準備中</span></p>
+
+<!-- ============ 1回戦 ============ -->
+<section class="game" id="round1">
+<span class="tag">1回戦</span>
+<h2>ずんだ餅あつめ</h2>
+<h3>Ergo に渡したお題</h3>
+<div class="prompt">1つの HTML ファイルで動く、キーボードで遊べるブラウザのゲームを作ってください。テーマは『ずんだ餅を集めるゲーム』。スタート画面・遊ぶ画面・終わりの画面(点数)があること。外部のファイルやネットは使わないこと。既存の作品・キャラクター・ロゴに似せた絵は描かず、図形や文字で表すこと。予算は約500円です。</div>
+<dl class="facts">
+<dt>使った額</dt><dd>約19円($0.1183)</dd>
+<dt>時間</dt><dd>約166秒(Ergo が自分で「できた」と言って終了)</dd>
+<dt>呼んだ回数</dt><dd>7回</dd>
+</dl>
+<a class="play" href="games/round1/index.html">遊ぶ</a>
+<h3>操作</h3>
+<p>Enter か Space でスタート。矢印キーか WASD で白いお皿を動かして、ずんだ餅(+1)・金ずんだ(+5)を集め、わさび(-3・少しの間止まる)を避けます。60秒で終わり。P でポーズ、M で音の入り切り。</p>
+<img class="shot" src="img/round1.jpg" alt="1回戦のゲーム画面。白い画面に緑の丸のずんだ餅が散らばっている" width="960" height="640" loading="lazy">
+<p class="cap">遊んでいる途中の画面</p>
+</section>
+
+<!-- ============ 2回戦 ============ -->
+<section class="game" id="round2">
+<span class="tag">2回戦</span>
+<h2>ずんだ餅あつめ Premium</h2>
+<h3>Ergo に渡したお題</h3>
+<div class="prompt">これを、ゲームコンセプトはそのままに、販売できるAAAクオリティのゲームに仕上げて</div>
+<p class="sub">(1回戦のゲームを渡し、このあとに「残りの予算の額・外部のファイルやネットは使えない・既存の作品に似せない」といった事実の注意を付けました。)</p>
+<dl class="facts">
+<dt>使った額</dt><dd>約71円($0.4398)</dd>
+<dt>時間</dt><dd>約662秒(Ergo が自分で「できた」と言って終了)</dd>
+<dt>呼んだ回数</dt><dd>19回</dd>
+</dl>
+<a class="play" href="games/round2/index.html">遊ぶ</a>
+<h3>操作</h3>
+<p>Enter か Space でスタート。矢印キー・WASD・ドラッグで移動、Space か Shift でダッシュ(ダッシュ中は無敵)。コンボを続けるとフィーバー。P か Esc でポーズ、M で音の入り切り。</p>
+<img class="shot" src="img/round2.jpg" alt="2回戦のゲーム画面。和紙風の背景に、葉をのせた白い丸の主人公とずんだ餅" width="960" height="640" loading="lazy">
+<p class="cap">遊んでいる途中の画面</p>
+</section>
+
+<!-- ============ 3回戦 ============ -->
+<section class="game" id="round3">
+<span class="tag">3回戦</span>
+<h2>そらまち フリーラン</h2>
+<h3>Ergo に渡したお題</h3>
+<div class="prompt">街を自由に車で走り回れる、オープンワールドのゲームを作って</div>
+<p class="sub">(ゲームは空の状態から作らせました。このあとに、事実の注意を付けました。)</p>
+<dl class="facts">
+<dt>使った額</dt><dd>約43円($0.2680)</dd>
+<dt>時間</dt><dd>約282秒(Ergo が自分で「できた」と言って終了)</dd>
+<dt>呼んだ回数</dt><dd>9回</dd>
+</dl>
+<p class="sub">この回は、1回目の途中で番組の仕組みの不具合(Ergo が文の中に書いた道具の呼び出しを読めなかった)により止まり、仕組みを直してやり直しました。止まった1回目の分は別に、3回・約33円($0.2032)・約163秒です。上の数字はやり直した2回目のものです。</p>
+<a class="play" href="games/round3/index.html">遊ぶ</a>
+<h3>操作</h3>
+<p>WASD か矢印キーで運転、Space でドリフト、Shift でニトロ、R で復帰、M で地図。上から見た2Dの街を走ります。</p>
+<p class="sub">このゲームは最初から音が出ません。</p>
+<img class="shot" src="img/round3.jpg" alt="3回戦のゲーム画面。上から見た街の道路を赤い車が走っている" width="960" height="640" loading="lazy">
+<p class="cap">走っている途中の画面</p>
+</section>
+
+<!-- ============ 4回戦 ============ -->
+<section class="game" id="round4">
+<span class="tag">4回戦</span>
+<h2>VYRELUNE — 光環のフロンティア</h2>
+<h3>Ergo に渡したお題</h3>
+<div class="prompt">フル3Dで、モデルの力をフルに活かしたリッチな表現のオープンワールドを作って</div>
+<p class="sub">(ゲームは空の状態から作らせました。このあとに、「これが最後の回で、予算は残り約334円」といった事実の注意を付けました。)</p>
+<dl class="facts">
+<dt>使った額</dt><dd>約100円($0.6208)</dd>
+<dt>時間</dt><dd>約685秒(Ergo が自分で「できた」と言って終了)</dd>
+<dt>呼んだ回数</dt><dd>23回</dd>
+</dl>
+<a class="play" href="games/round4/index.html">遊ぶ</a>
+<h3>操作</h3>
+<p>WebGL2 が使えるブラウザで動く3Dのゲームです。タイトルの「探索を始める」を押して、W / S で加速・後退、A / D で旋回、Space でブースト、E で塔を起動、M で地図、R で機体を引き起こし、N で音の入り切り、C でカメラの距離。矢印キーでも操作できます。ホバー機で島を飛び回り、光の欠片を集めて5基の塔を起動するのが目的です。</p>
+<img class="shot" src="img/round4.jpg" alt="4回戦のタイトル画面。VYRELUNE の文字と操作の一覧" width="960" height="600" loading="lazy">
+<p class="cap">タイトル画面</p>
+</section>
+
+<!-- ============ 仕上げ ============ -->
+<section class="game" id="final">
+<span class="tag">仕上げ(Ergo が作ったまま)</span>
+<h2>VYRELUNE — 光環のフロンティア</h2>
+<h3>Ergo に渡したお題</h3>
+<div class="prompt">挙動とカメラ追従にバグがある(自分で確かめて)。もっとグラフィックをリッチに、光源や反射、加速や減速、高速飛行のエフェクトを加えて</div>
+<p class="sub">(4回戦のゲームを渡し、このあとに「予算は残り約235円で、これで本当に最後」といった事実の注意を付けました。ゲームを開いて決めたキー操作をし、ページの中の値を読める道具も渡しました。)</p>
+<dl class="facts">
+<dt>使った額</dt><dd>約201円($1.2515)</dd>
+<dt>時間</dt><dd>約1717秒(約29分。予算の限りで続けさせ、最後は予算が尽きて止まった)</dd>
+<dt>呼んだ回数</dt><dd>50回</dd>
+</dl>
+<p class="sub">1回戦から仕上げまでの本番の合計は約467円($2.9016。3回戦の止まった1回目の分を含む)でした。</p>
+<a class="play" href="games/final/index.html">遊ぶ(バグが残ったまま)</a>
+<h3>操作</h3>
+<p>4回戦と同じです(W / S 加速・後退、A / D 旋回、Space ブースト、E 塔を起動、M 地図、R 引き起こし、N 音、C カメラ距離)。</p>
+<div class="bug">
+<b>最後まで残っていたバグ</b>
+<p>Ergo は予算が尽きるまで直し続けましたが、次のバグが最後まで残りました。</p>
+<ul>
+<li>W で前進しようとすると、カメラが機体を追い越して前方へ上昇し続ける。</li>
+<li>S で後退しようとすると、逆にカメラも後ろへ下がり、地の底に沈んでいく。</li>
+<li>A・D で旋回すると、機体ではない何かを軸にカメラが旋回する。</li>
+<li>フィールド上のすべてのオブジェクトが、フレームごとに明滅する。</li>
+</ul>
+<p class="sub">機体の動き自体は、WASD に合っているように見えます。カメラの挙動と、画面の明滅が問題でした。</p>
+</div>
+<img class="shot" src="img/final.jpg" alt="仕上げのゲーム画面。W を押し続けると、カメラが地面の下から暗い空間を映している" width="960" height="600" loading="lazy">
+<p class="cap">W を押し続けている画面(カメラが機体から離れていく)</p>
+</section>
+
+<!-- ============ 直した版 ============ -->
+<section class="game" id="fixed">
+<span class="tag">直した版(番組の側で直した)</span>
+<h2>VYRELUNE — 光環のフロンティア(直した版)</h2>
+<h3>Ergo に渡したお題</h3>
+<p>仕上げと同じです。この版のために Ergo を呼び直してはいません。</p>
+<dl class="facts">
+<dt>使った額</dt><dd>仕上げと同じ(この版のための追加はありません)</dd>
+<dt>変えた行数</dt><dd>2行(engine.js の1行・game.js の1行。どちらも長い1行の中の一部だけを変えました)</dd>
+</dl>
+<a class="play" href="games/fixed/index.html">遊ぶ(直した版)</a>
+<h3>操作</h3>
+<p>4回戦と同じです(W / S 加速・後退、A / D 旋回、Space ブースト、E 塔を起動、M 地図、R 引き起こし、N 音、C カメラ距離)。</p>
+<div class="fixbox">
+<b>番組の側で直した所</b>
+<ul>
+<li><b>カメラ(W で上昇し続ける・S で地の底に沈む・A/D で何かを軸に旋回する):</b>
+カメラの向きを作る関数が、回転の行列の縦と横を入れ替えたまま(転置のまま)作っていました。位置の部分は正しい形だったため、2つが合わず、画面を描くときのカメラの目の位置が、機体の後ろではなく、世界の中心(原点)を軸に大きく回った所になっていました。機体が原点から離れるほどカメラが大きく外れるので、W で上へ、S で地面の下へ、A/D で大きな円を描くように動いて見えました。回転の部分の並びを正しく入れ替えて直しました(engine.js の1行)。影と水面の映り込みにも同じ関数が使われていたため、直すと影も出るようになりました。</li>
+<li><b>全体の明滅:</b>
+画面を描く前に、奥の物を手前の物で隠す設定(深度テスト)が入っていませんでした。この設定は影と水面の映り込みを描くときだけ入り、毎フレームの最後に切られていたため、1フレームおきに、深度テスト無しで世界を描いていました。毎フレーム、本番の画面を描く直前にこの設定を入れるよう、命令を2つ足して直しました(game.js の1行)。</li>
+</ul>
+<p class="sub">見た目と遊びの中身は、Ergo が作ったままです。</p>
+<details>
+<summary>変えた部分(コード)</summary>
+<p>engine.js(回転の部分の並び):</p>
+<p><code>o[0]=x[0];o[1]=x[1];o[2]=x[2];o[4]=y[0];o[5]=y[1];o[6]=y[2];o[8]=z[0];o[9]=z[1];o[10]=z[2];</code><br>
+&darr;<br>
+<code>o[0]=x[0];o[4]=x[1];o[8]=x[2];o[1]=y[0];o[5]=y[1];o[9]=y[2];o[2]=z[0];o[6]=z[1];o[10]=z[2];</code></p>
+<p>game.js(本番の画面を描く直前):</p>
+<p><code>gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawWorld(vp,cam.p,cam.target,t,0);</code><br>
+&darr;<br>
+<code>gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);drawWorld(vp,cam.p,cam.target,t,0);</code></p>
+</details>
+</div>
+<img class="shot" src="img/fixed.jpg" alt="直した版のゲーム画面。W を押して前進中。機体の後ろにカメラがあり、木と機体の影が見える" width="960" height="600" loading="lazy">
+<p class="cap">W を押している画面(カメラが機体の後ろについてくる)</p>
+</section>
+
+<p class="sub"><a href="../">&larr; 番組の実験の一覧に戻る</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>ずんだ餅あつめ Premium</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#101812;color:#dfe6ee;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:14px 0;box-sizing:border-box;overflow-x:hidden;}
+  canvas{background:#18251b;border:1px solid rgba(216,190,110,.35);border-radius:14px;
+    box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.5) inset;
+    width:min(96vw,960px);height:auto;touch-action:none;display:block;}
+  p{margin:10px 0 0;font-size:12px;color:#8fa08a;text-align:center;letter-spacing:.03em;}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<p>移動: 矢印キー / WASD / ドラッグ　・　ダッシュ: Space / Shift　・　ポーズ: P / Esc　・　音: M</p>
+<script src="audio.js"></script>
+<script src="core.js"></script>
+<script src="render.js"></script>
+</body>
+</html>
